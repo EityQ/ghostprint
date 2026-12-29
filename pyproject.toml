@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghostprint"
+version = "0.1.0"
+description = "Local-only browser/device fingerprint exposure analyzer: collect signals on 127.0.0.1, estimate identifying entropy, get reduction advice."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "EityQ" }]
+
+[project.scripts]
+ghostprint = "ghostprint.cli:main"
+
+[tool.setuptools]
+packages = ["ghostprint"]
