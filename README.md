@@ -268,6 +268,8 @@ unreadable/invalid payload), `2` usage error.
 
 ## Tests
 
+Full list of every test case: [TESTS.md](TESTS.md)
+
 ```bash
 python3 -m unittest discover -s tests -t .
 ```
