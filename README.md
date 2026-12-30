@@ -137,6 +137,54 @@ Read the result with these limits in mind:
   many other browsers) over randomisation or spoofing, except where
   the browser randomises per site by design.
 
+## Case study: Umber Finch (December 2026)
+
+In December 2026, Anthropic was found to have run an undisclosed
+device-fingerprinting test, codenamed **Umber Finch**, inside its
+Claude desktop app. According to Anthropic's own disclosure, the
+test ran from 15 to 27 December 2026 on fewer than 10% of Free,
+Pro, Max and Ultra accounts (not Team or Enterprise), as a fraud
+prevention measure against account farming and access reselling.
+It was disabled after a researcher reverse-engineered the module,
+and Anthropic said it is deleting the collected data. Anthropic
+also acknowledged the inspection code was broader than the test
+required and could have accessed more than it says was collected;
+it states the test did not read chats, documents, or typed content.
+
+Umber Finch is a useful reference point because it shows what
+fingerprinting looks like when the collector is a native desktop
+application rather than a web page. A native app runs outside the
+browser sandbox and can query the operating system directly, so
+its surface is far deeper than anything a website — or ghostprint
+— can observe:
+
+| Signal class | Umber Finch (native app) | ghostprint (browser) |
+| --- | --- | --- |
+| Machine identity | Machine IDs, hardware serial numbers, TPM public keys | Not accessible from a web page |
+| Hardware | CPU, RAM, GPU, disk model | Indirect hints only: core count, device memory bucket, WebGL renderer |
+| OS and security posture | OS version, disk encryption, antivirus status, licence state | Platform string in the user agent; nothing about encryption or antivirus |
+| Network | Network settings, VPN/proxy use | Not visible to page JavaScript (a server sees your IP, the page does not) |
+| Locale | Timezone, language, country | Timezone and language list — the one class where browser and native visibility overlap |
+| Behavioural | Keyboard/mouse activity counts inside the app (per the researcher's analysis; not keystroke content) | Not measured; ghostprint collects no interaction data |
+| Rendering | Not applicable | Canvas hash, WebGL strings, font estimate, audio hash — browser-specific side channels a native app does not need |
+
+Two conclusions follow. First, the overlap is real but narrow:
+timezone, language, and coarse hardware classes are visible from
+both surfaces, which is why locale and rendering signals carry
+meaningful entropy in the model above. Second, the scope
+difference is the point: a web page cannot read your serial
+numbers, TPM keys, or disk encryption status, and no browser
+setting changes what an installed native application can query.
+ghostprint measures the browser surface only; it says nothing
+about what desktop or mobile apps on the same machine collect.
+Treating "my browser fingerprint is reduced" as "my device is not
+fingerprinted" is exactly the category error this case exposes.
+
+Sources: Anthropic's disclosure as reported by
+[Engadget](https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/)
+and [MacRumors](https://www.macrumors.com/2026/12/29/anthropic-removes-claude-spyware/),
+29 December 2026.
+
 ## Quick start
 
 ```bash
